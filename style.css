@@ -1,0 +1,179 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #ecf0f1;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .container {
+    text-align: center;
+    max-width: 480px;
+    width: 90vw;
+    padding: 20px;
+    background: rgba(44, 83, 100, 0.85);
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.7);
+  }
+  
+  /* Menus e telas */
+  section {
+    margin-bottom: 20px;
+  }
+  
+  h1, h2 {
+    font-weight: 700;
+    text-shadow: 0 0 6px #2ecc71;
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+  }
+  
+  h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+  
+  p {
+    font-size: 1rem;
+    margin: 10px 0;
+    line-height: 1.4;
+  }
+  
+  /* Botões padrão */
+  button {
+    background: #2ecc71;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #0a0a0a;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.15s ease;
+    box-shadow: 0 4px 10px rgba(46, 204, 113, 0.5);
+  }
+  
+  button:hover,
+  button:focus {
+    background: #27ae60;
+    outline: none;
+    transform: scale(1.05);
+    box-shadow: 0 6px 14px rgba(39, 174, 96, 0.7);
+  }
+  
+  button:active {
+    transform: scale(0.98);
+  }
+  
+  button:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  
+  /* Canvas jogo */
+  #gameCanvas {
+    display: block;
+    margin: 0 auto;
+    background: #111;
+    border-radius: 12px;
+    box-shadow: 0 0 20px #27ae60;
+    image-rendering: pixelated; /* deixa pixel art mais nítido */
+  }
+  
+  /* Placar */
+  #scoreboard {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  
+  #scoreboard p {
+    margin: 0;
+  }
+  
+  /* Controles mobile */
+  #mobileControls {
+    margin-top: 20px;
+    user-select: none;
+  }
+  
+  #mobileControls button {
+    width: 50px;
+    height: 50px;
+    margin: 5px;
+    font-size: 1.4rem;
+    padding: 0;
+    line-height: 1;
+    box-shadow: 0 4px 8px rgba(46, 204, 113, 0.7);
+  }
+  
+  #mobileControls button:active {
+    background: #27ae60;
+    transform: scale(0.9);
+  }
+  
+  /* Telas escondidas */
+  .hidden {
+    display: none !important;
+  }
+  
+  /* Centralizar modais (pause, game over) */
+  #pauseScreen,
+  #gameOverScreen {
+    background: rgba(0, 0, 0, 0.85);
+    border-radius: 15px;
+    padding: 30px 20px;
+    box-shadow: 0 0 30px #27ae60;
+    max-width: 320px;
+    margin: 0 auto;
+    user-select: none;
+  }
+  
+  /* Responsividade */
+  @media (max-width: 500px) {
+    .container {
+      max-width: 100%;
+      padding: 15px;
+    }
+  
+    #gameCanvas {
+      width: 100%;
+      height: auto;
+    }
+  
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.2rem;
+    }
+  
+    #mobileControls button {
+      width: 60px;
+      height: 60px;
+      font-size: 1.6rem;
+    }
+  
+    #scoreboard {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+  

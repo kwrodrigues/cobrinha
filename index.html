@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Jogo da Cobra - Pró Level</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  /* Apenas para garantir que o botão tenha foco visível */
+  button:focus {
+    outline: 3px solid #2ecc71;
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<main class="container">
+
+  <section id="menu" aria-label="Menu Principal do Jogo">
+    <h1>🐍 Jogo da Cobra</h1>
+    <button id="startBtn" aria-describedby="menuDescription">Iniciar Jogo</button>
+    <p id="recorde">Recorde: 0</p>
+    <p id="menuDescription">
+      Use as setas do teclado ou os botões para jogar.<br />
+      Pressione <strong>Espaço</strong> para pausar ou retomar o jogo.
+    </p>
+  </section>
+
+  <section id="gameArea" class="hidden" aria-label="Área de jogo" tabindex="-1">
+    <canvas id="gameCanvas" width="400" height="400" aria-live="polite" aria-label="Tela do jogo da cobra"></canvas>
+
+    <div id="scoreboard" role="region" aria-live="polite" aria-atomic="true">
+      <p>Pontuação: <span id="score">0</span></p>
+      <p>Recorde: <span id="highScore">0</span></p>
+      <button id="pauseBtn" aria-pressed="false" aria-label="Pausar jogo">Pausar</button>
+    </div>
+  </section>
+
+  <section id="pauseScreen" class="hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" tabindex="-1">
+    <h2 id="pauseTitle">Jogo Pausado</h2>
+    <button id="resumeBtn">Continuar</button>
+  </section>
+
+  <section id="gameOverScreen" class="hidden" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle" tabindex="-1">
+    <h2 id="gameOverTitle">Game Over!</h2>
+    <p id="finalScore"></p>
+    <button id="restartBtn">Jogar Novamente</button>
+  </section>
+
+  <!-- Controles mobile -->
+  <nav id="mobileControls" class="hidden" aria-label="Controles para dispositivos móveis">
+    <button data-dir="up" aria-label="Mover para cima">⬆️</button><br />
+    <button data-dir="left" aria-label="Mover para esquerda">⬅️</button>
+    <button data-dir="down" aria-label="Mover para baixo">⬇️</button>
+    <button data-dir="right" aria-label="Mover para direita">➡️</button>
+  </nav>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
